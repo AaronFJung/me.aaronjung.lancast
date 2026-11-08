@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5f0a69d79841e3bd488b41bd07f2b4, type: 3}
+  m_Name: LanCastSettings
+  m_EditorClassIdentifier: 
+  CastOnAppStart: 1
+  MaxCameras: 4
+  BuiltInUI: 1
+  Pairing: 0
+  PairingTimeoutSeconds: 60
+  Port: 8876
+  Content: {fileID: 0}
+  HeadsetSmoothing: 0.1
+  PageTitle: 
+  IntroImage: {fileID: 0}
+  IntroName: 

@@ -1,0 +1,32 @@
+{
+  "name": "me.aaronjung.lancast",
+  "displayName": "LAN Cast",
+  "version": "1.0.0-pre.1",
+  "unity": "2022.3",
+  "description": "Streams a Meta Quest headset's view to a browser on the same local network. The headset serves the web page and does the WebRTC signaling itself. LAN only, no outside servers.",
+  "keywords": [
+    "quest",
+    "webrtc",
+    "streaming",
+    "cast",
+    "lan",
+    "vr"
+  ],
+  "dependencies": {
+    "com.unity.webrtc": "3.0.0-pre.8",
+    "com.unity.textmeshpro": "3.0.6",
+    "com.unity.inputsystem": "1.7.0",
+    "com.unity.xr.interaction.toolkit": "2.5.4"
+  },
+  "samples": [
+    {
+      "displayName": "VR Setup",
+      "description": "A floor, the XR Interaction Toolkit rig and the LanCast object, ready to build. Optional, only imported when you click Import. Needs the XR Interaction Toolkit 3.x Starter Assets sample first.",
+      "path": "Samples~/VRSetup"
+    }
+  ],
+  "author": {
+    "name": "Aaron Jung",
+    "email": "aaronjung@me.com"
+  }
+}

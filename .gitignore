@@ -1,0 +1,63 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emory[Cc]aptures/
+[Rr]ecordings/
+
+# Never commit Unity license files (CI gets them from secrets)
+*.ulf
+*.alf
+
+# IDE and generated project files
+.vs/
+.vscode/
+.idea/
+.vsconfig
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+mono_crash.*
+
+# Build outputs
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+*.symbols.zip
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Crashlytics
+crashlytics-build.properties
+
+# Packages not part of source control
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Android/*.aar.tmp
+
+# Node
+node_modules/
+.DS_Store

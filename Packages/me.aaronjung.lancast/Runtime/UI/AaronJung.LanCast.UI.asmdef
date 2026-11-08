@@ -1,0 +1,19 @@
+{
+    "name": "AaronJung.LanCast.UI",
+    "rootNamespace": "AaronJung.LanCast.UI",
+    "references": [
+        "AaronJung.LanCast",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem",
+        "Unity.XR.Interaction.Toolkit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
