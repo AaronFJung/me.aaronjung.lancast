@@ -160,14 +160,14 @@ namespace AaronJung.LanCast
         {
             LanCast.MenusDirty = false;
 
-            var active = new List<LanCastMenu>();
+            var active = new List<LanCastControlMenu>();
             foreach (var menu in LanCast.Menus)
             {
                 if (menu != null && menu.isActiveAndEnabled) active.Add(menu);
             }
 
-            var activeSet = new HashSet<LanCastMenu>(active);
-            var opened = new HashSet<LanCastMenu>();
+            var activeSet = new HashSet<LanCastControlMenu>(active);
+            var opened = new HashSet<LanCastControlMenu>();
             foreach (var menu in active)
             {
                 foreach (var control in menu.Controls)
@@ -176,14 +176,14 @@ namespace AaronJung.LanCast
                 }
             }
 
-            var roots = new List<LanCastMenu>();
+            var roots = new List<LanCastControlMenu>();
             foreach (var menu in active)
             {
                 if (!opened.Contains(menu)) roots.Add(menu);
             }
 
-            var reached = new HashSet<LanCastMenu>(roots);
-            void Reach(LanCastMenu from)
+            var reached = new HashSet<LanCastControlMenu>(roots);
+            void Reach(LanCastControlMenu from)
             {
                 foreach (var control in from.Controls)
                 {
@@ -207,7 +207,7 @@ namespace AaronJung.LanCast
 
             var top = new ControlMenu { id = 0, title = roots.Count == 1 ? roots[0].DisplayTitle : "Controls", items = new List<ControlItem>() };
             var wire = new List<ControlMenu> { top };
-            var wireOf = new Dictionary<LanCastMenu, ControlMenu>();
+            var wireOf = new Dictionary<LanCastControlMenu, ControlMenu>();
 
             foreach (var menu in active)
             {
@@ -227,7 +227,7 @@ namespace AaronJung.LanCast
             var scenes = new List<UnityEngine.SceneManagement.Scene>();
 
             // Top level menus first, in the order they were enabled, then the rest.
-            var order = new List<LanCastMenu>(roots);
+            var order = new List<LanCastControlMenu>(roots);
             order.AddRange(active.FindAll(m => !roots.Contains(m)));
 
             foreach (var menu in order)

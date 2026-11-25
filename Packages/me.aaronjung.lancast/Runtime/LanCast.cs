@@ -25,12 +25,12 @@ namespace AaronJung.LanCast
         private static StreamQuality boundQuality;
 
         // Every enabled LanCastMenu, in the order they were enabled. The service builds the pages' menus from them.
-        private static readonly List<LanCastMenu> menus = new();
+        private static readonly List<LanCastControlMenu> menus = new();
 
         // A menu came or went or changed. The service picks it up on its next tick, so a scene change's many menus go out once.
         internal static bool MenusDirty;
 
-        internal static IReadOnlyList<LanCastMenu> Menus => menus;
+        internal static IReadOnlyList<LanCastControlMenu> Menus => menus;
 
         internal static PairingGate Gate = new(RaisePairingRequested);
 
@@ -131,7 +131,7 @@ namespace AaronJung.LanCast
             service?.Bind(boundCameras, boundQuality ?? new StreamQuality());
         }
 
-        internal static void AddMenu(LanCastMenu menu)
+        internal static void AddMenu(LanCastControlMenu menu)
         {
             if (!menus.Contains(menu))
             {
@@ -140,7 +140,7 @@ namespace AaronJung.LanCast
             MenusDirty = true;
         }
 
-        internal static void RemoveMenu(LanCastMenu menu)
+        internal static void RemoveMenu(LanCastControlMenu menu)
         {
             menus.Remove(menu);
             MenusDirty = true;

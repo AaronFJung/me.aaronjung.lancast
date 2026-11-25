@@ -87,7 +87,7 @@ namespace AaronJung.LanCast
         public UnityEvent<int> OnSelected = new();
 
         [Tooltip("Submenu only: the menu it opens. Opening it only changes that viewer's drawer, nothing runs on the headset. The row is hidden while the menu is disabled.")]
-        public LanCastMenu Menu;
+        public LanCastControlMenu Menu;
 
         [Tooltip("Toggle only: whether it is on. Starts as set here, and follows the viewer's taps while running.")]
         public bool On;
@@ -190,7 +190,7 @@ namespace AaronJung.LanCast
 
         // Kbps in the inspector, WebRTC wants bits per second.
         [Tooltip("The most the video may use. About 0.1 bits per pixel per frame, and half as much again for busy scenes. 3500 suits 1280 x 720 at 24 fps.")]
-        public int MaxBitrateKbps = 3500;
+        public int MaxBitrateKbps = 5000;
 
         [Tooltip("Smooths jagged edges, but every stream frame costs more. At 720p and above it usually isn't needed.")]
         public AntiAliasing AntiAliasing = AntiAliasing.None;

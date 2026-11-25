@@ -6,10 +6,9 @@ namespace AaronJung.LanCast
     // Buttons, selects, toggles and submenus for the browser's controls drawer. Every enabled menu that no other menu opens as a submenu
     // is shown at the top level, one after another. Enabling and disabling the GameObject shows and hides its controls, without touching
     // the cameras. A menu that another menu opens as a submenu only shows inside it, and its row is hidden while the menu is disabled.
-    [AddComponentMenu("LAN Cast/LAN Cast Menu")]
-    public class LanCastMenu : MonoBehaviour
+    [AddComponentMenu("LAN Cast/LAN Cast Control Menu")]
+    public class LanCastControlMenu : MonoBehaviour
     {
-        [Tooltip("What its submenu's Back row says: Back to Title. Empty uses the GameObject's name.")]
         public string Title;
 
         public List<LanCastControl> Controls = new();

@@ -10,7 +10,7 @@ namespace AaronJung.LanCast.Editor
     [CustomEditor(typeof(LanCastStreamer))]
     internal class LanCastStreamerEditor : UnityEditor.Editor
     {
-        private static readonly string[] Types = { "VR headset", "Camera" };
+        private static readonly string[] Types = { "VR Headset", "Camera" };
 
         public override void OnInspectorGUI()
         {
@@ -31,7 +31,7 @@ namespace AaronJung.LanCast.Editor
 
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    EditorGUILayout.PrefixLabel($"Camera {i + 1}");
+                    //EditorGUILayout.PrefixLabel($"Camera {i + 1}");
 
                     // As wide as "VR headset" needs, whatever the editor's font size.
                     var typeWidth = EditorStyles.popup.CalcSize(new GUIContent(Types[0])).x + 6;
@@ -65,41 +65,54 @@ namespace AaronJung.LanCast.Editor
 
             using (new EditorGUI.DisabledScope(cameras.arraySize >= LanCastSettings.Current.MaxCameras))
             {
-                add = GUILayout.Button("Add camera");
+                add = GUILayout.Button("Add Camera");
             }
 
             if (cameras.arraySize == 0)
             {
-                EditorGUILayout.HelpBox("Add at least one camera.", MessageType.Error);
+                EditorGUILayout.HelpBox("You must add at least one camera!", MessageType.Error);
             }
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Quality", EditorStyles.boldLabel);
+
             var asset = this.serializedObject.FindProperty(nameof(LanCastStreamer.QualityAsset));
-            EditorGUILayout.PropertyField(asset, new GUIContent("Quality Asset", "One asset shared by every scene's streamer. Empty uses the values below."));
-
             var save = false;
-            if (asset.objectReferenceValue != null)
-            {
-                // The asset's own values, edited right here. Every scene that uses the asset gets the change.
-                EditorGUILayout.HelpBox("These values are in the asset, so every scene that uses it shares them.", MessageType.None);
 
-                var quality = new SerializedObject(asset.objectReferenceValue);
-                quality.Update();
-                DrawQuality(quality);
-                quality.ApplyModifiedProperties();
+            // Always draw the Quality Asset picker so the user can assign or clear it
+            if (asset != null)
+            {
+                EditorGUILayout.PropertyField(asset, new GUIContent("Quality Asset"));
             }
-            else
+
+            // If no asset is assigned, show the usual quality configuration on the component itself
+            if (asset == null || asset.objectReferenceValue == null)
             {
                 DrawQuality(this.serializedObject);
-                save = GUILayout.Button("Save as quality asset");
+                //save = GUILayout.Button("Save as quality asset");
             }
 
-            EditorGUILayout.Space();
-            if (GUILayout.Button("Open LAN Cast settings"))
-            {
-                SettingsService.OpenProjectSettings("Project/LAN Cast");
-            }
+            //if (asset.objectReferenceValue != null)
+            //{
+            //    // The asset's own values, edited right here. Every scene that uses the asset gets the change.
+            //    //EditorGUILayout.HelpBox("These values are in the asset, so every scene that uses it shares them.", MessageType.None);
+
+            //    var quality = new SerializedObject(asset.objectReferenceValue);
+            //    quality.Update();
+            //    DrawQuality(quality);
+            //    quality.ApplyModifiedProperties();
+            //}
+            //else
+            //{
+            //    DrawQuality(this.serializedObject);
+            //    save = GUILayout.Button("Save as quality asset");
+            //}
+
+            //EditorGUILayout.Space();
+            //if (GUILayout.Button("Open LAN Cast settings"))
+            //{
+            //    SettingsService.OpenProjectSettings("Project/LAN Cast");
+            //}
 
             if (remove >= 0)
             {
@@ -133,21 +146,21 @@ namespace AaronJung.LanCast.Editor
         private static void DrawQuality(SerializedObject owner)
         {
             // One click sets everything below. Roughly: Light is cheap, Balanced suits most, Smooth moves better, High is sharp.
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                foreach (var preset in Presets)
-                {
-                    if (GUILayout.Button(preset.Name))
-                    {
-                        owner.FindProperty("Quality.Width").intValue = preset.Width;
-                        owner.FindProperty("Quality.Height").intValue = preset.Height;
-                        owner.FindProperty("Quality.FPS").intValue = preset.Fps;
-                        owner.FindProperty("Quality.MaxBitrateKbps").intValue = preset.Kbps;
-                        owner.FindProperty("Quality.AntiAliasing").enumValueIndex = (int)AntiAliasing.None;
-                        owner.FindProperty("Quality.Shadows").boolValue = false;
-                    }
-                }
-            }
+            //using (new EditorGUILayout.HorizontalScope())
+            //{
+            //    foreach (var preset in Presets)
+            //    {
+            //        if (GUILayout.Button(preset.Name))
+            //        {
+            //            owner.FindProperty("Quality.Width").intValue = preset.Width;
+            //            owner.FindProperty("Quality.Height").intValue = preset.Height;
+            //            owner.FindProperty("Quality.FPS").intValue = preset.Fps;
+            //            owner.FindProperty("Quality.MaxBitrateKbps").intValue = preset.Kbps;
+            //            owner.FindProperty("Quality.AntiAliasing").enumValueIndex = (int)AntiAliasing.None;
+            //            owner.FindProperty("Quality.Shadows").boolValue = false;
+            //        }
+            //    }
+            //}
 
             foreach (var name in new[] { "Width", "Height", "FPS", "MaxBitrateKbps", "AntiAliasing", "Shadows" })
             {

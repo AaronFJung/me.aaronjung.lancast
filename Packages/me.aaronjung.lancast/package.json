@@ -1,7 +1,7 @@
 {
   "name": "me.aaronjung.lancast",
   "displayName": "LAN Cast",
-  "version": "1.0.0-pre.1",
+  "version": "1.1.0-pre.1",
   "unity": "2022.3",
   "description": "Streams a Meta Quest headset's view to a browser on the same local network. The headset serves the web page and does the WebRTC signaling itself. LAN only, no outside servers.",
   "keywords": [
